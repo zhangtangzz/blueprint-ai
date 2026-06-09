@@ -82,7 +82,3 @@ BluePrint-AI/
 打开 [`docs/index.html`](BluePrint-AI/docs/index.html) 查看完整的可视化说明文档。
 
 ---
-
-## 📜 License
-
-MIT
