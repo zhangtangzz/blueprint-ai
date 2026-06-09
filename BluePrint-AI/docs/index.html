@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprint AI — Skill 说明文档</title>
+    <style>
+        /* ========== CSS Variables ========== */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --accent: #0ea5e9;
+            --accent-dark: #0284c7;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --warning: #f59e0b;
+            --warning-bg: #fffbeb;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+        }
+
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--gray-800);
+            background: #fff;
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== Navigation ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gray-200);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--gray-900);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .navbar-brand .icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .navbar-links a.active {
+            color: var(--primary);
+            background: var(--primary-bg);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--gray-700);
+        }
+
+        /* ========== Hero Section ========== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            overflow: hidden;
+            padding: 100px 24px 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(37, 99, 235, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(37, 99, 235, 0.08) 0%, transparent 50%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            color: #93c5fd;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: #60a5fa;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #0ea5e9, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 2.5vw, 22px);
+            color: #94a3b8;
+            font-weight: 400;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 64px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .hero-stat-label {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== Sections ========== */
+        .section {
+            padding: 100px 24px;
+        }
+
+        .section:nth-child(even) {
+            background: var(--gray-50);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-desc {
+            font-size: 17px;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ========== Problem Cards ========== */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .problem-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            border-color: var(--danger);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .problem-card .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+            background: var(--danger-bg);
+        }
+
+        .problem-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .problem-card p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* ========== Core Formula ========== */
+        .formula-box {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            text-align: center;
+            margin: 48px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(37, 99, 235, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+        }
+
+        .formula-box > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .formula-line {
+            font-size: 20px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .formula-line.ne {
+            color: #f87171;
+            font-size: 22px;
+        }
+
+        .formula-main {
+            font-size: clamp(22px, 3vw, 30px);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .formula-parts {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .formula-part {
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            color: #93c5fd;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .formula-plus {
+            color: #475569;
+            font-size: 20px;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ========== Document Cards ========== */
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .doc-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doc-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .doc-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .doc-card:hover::before {
+            opacity: 1;
+        }
+
+        .doc-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .doc-card-number {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .doc-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gray-900);
+            font-family: var(--font-mono);
+        }
+
+        .doc-card-subtitle {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+
+        .doc-card-desc {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .doc-card-fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .doc-field-tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* ========== Workflow ========== */
+        .workflow-container {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .workflow-line {
+            position: absolute;
+            left: 32px;
+            top: 32px;
+            bottom: 32px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent), var(--success));
+        }
+
+        .workflow-step {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            padding: 24px 0;
+        }
+
+        .workflow-dot {
+            width: 64px;
+            min-width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 1;
+            border: 3px solid white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .workflow-step:nth-child(1) .workflow-dot { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .workflow-step:nth-child(2) .workflow-dot { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .workflow-step:nth-child(3) .workflow-dot { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .workflow-step:nth-child(4) .workflow-dot { background: linear-gradient(135deg, #a855f7, #9333ea); }
+        .workflow-step:nth-child(5) .workflow-dot { background: linear-gradient(135deg, #10b981, #059669); }
+
+        .workflow-info {
+            flex: 1;
+            padding-top: 8px;
+        }
+
+        .workflow-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 6px;
+        }
+
+        .workflow-desc {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        .workflow-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .workflow-tag.required { background: var(--danger-bg); color: var(--danger); }
+        .workflow-tag.optional { background: var(--warning-bg); color: var(--warning); }
+        .workflow-tag.ready { background: var(--success-bg); color: var(--success); }
+
+        /* ========== Responsibilities ========== */
+        .resp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .resp-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .resp-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .resp-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .resp-card:nth-child(1) .resp-icon { background: #eff6ff; }
+        .resp-card:nth-child(2) .resp-icon { background: #f0fdf4; }
+        .resp-card:nth-child(3) .resp-icon { background: #fefce8; }
+        .resp-card:nth-child(4) .resp-icon { background: #fdf2f8; }
+        .resp-card:nth-child(5) .resp-icon { background: #f5f3ff; }
+        .resp-card:nth-child(6) .resp-icon { background: #ecfeff; }
+
+        .resp-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 10px;
+        }
+
+        .resp-desc {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        .resp-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .resp-list li {
+            font-size: 14px;
+            color: var(--gray-600);
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .resp-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        /* ========== Metrics ========== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .metric-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .metric-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .metric-name-en {
+            font-size: 12px;
+            color: var(--gray-400);
+            font-family: var(--font-mono);
+            margin-bottom: 12px;
+        }
+
+        .metric-desc {
+            font-size: 13px;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        .metric-target {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            background: var(--success-bg);
+            color: var(--success);
+            border-radius: 100px;
+        }
+
+        /* ========== File Structure ========== */
+        .file-tree {
+            background: #0f172a;
+            border-radius: var(--radius);
+            padding: 32px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 2;
+            color: #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .file-tree .folder { color: #60a5fa; font-weight: 600; }
+        .file-tree .file { color: #a5b4fc; }
+        .file-tree .comment { color: #64748b; font-style: italic; }
+
+        /* ========== Use Cases ========== */
+        .usecase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .usecase-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .usecase-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .usecase-header {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .usecase-header .icon {
+            font-size: 20px;
+        }
+
+        .usecase-header-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .usecase-body {
+            padding: 24px;
+        }
+
+        .usecase-body pre {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--gray-700);
+            background: var(--gray-50);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+        }
+
+        .usecase-body .user-line { color: var(--primary); font-weight: 600; }
+        .usecase-body .ai-line { color: var(--success); }
+        .usecase-body .arrow { color: var(--gray-400); }
+
+        /* ========== Standard Section ========== */
+        .standard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .standard-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .standard-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .standard-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .standard-desc {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        /* ========== Prohibited ========== */
+        .prohibited-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .prohibited-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            transition: all 0.2s ease;
+        }
+
+        .prohibited-item:hover {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+        }
+
+        .prohibited-icon {
+            font-size: 20px;
+            min-width: 24px;
+        }
+
+        .prohibited-text {
+            font-size: 14px;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        /* ========== Ready Checklist ========== */
+        .ready-box {
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            color: white;
+        }
+
+        .ready-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .ready-checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ready-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .ready-check {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .ready-item-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .ready-item-text code {
+            font-family: var(--font-mono);
+            background: rgba(255,255,255,0.15);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .ready-footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 18px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        /* ========== Not In Scope ========== */
+        .scope-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .scope-box {
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .scope-box.not {
+            background: var(--danger-bg);
+            border: 1px solid #fecaca;
+        }
+
+        .scope-box.yes {
+            background: var(--success-bg);
+            border: 1px solid #a7f3d0;
+        }
+
+        .scope-box-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .scope-box.not .scope-box-title { color: var(--danger); }
+        .scope-box.yes .scope-box-title { color: var(--success); }
+
+        .scope-list {
+            list-style: none;
+        }
+
+        .scope-list li {
+            padding: 6px 0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .scope-box.not .scope-list li { color: #991b1b; }
+        .scope-box.yes .scope-list li { color: #065f46; }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 60px 24px 40px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .footer-slogan {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin: 24px 0;
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 16px;
+                border-bottom: 1px solid var(--gray-200);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .navbar-links.open {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-stats {
+                gap: 24px;
+            }
+
+            .hero-stat-value {
+                font-size: 24px;
+            }
+
+            .formula-parts {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .formula-plus {
+                display: none;
+            }
+
+            .scope-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-line {
+                display: none;
+            }
+
+            .workflow-step {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .ready-box {
+                padding: 32px 20px;
+            }
+
+            .doc-grid,
+            .resp-grid,
+            .usecase-grid,
+            .standard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========== Scroll Animations ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== Navigation ==================== -->
+<nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+        <a href="#" class="navbar-brand">
+            <span class="icon">📐</span>
+            Blueprint AI
+        </a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+        <ul class="navbar-links" id="navLinks">
+            <li><a href="#about">概述</a></li>
+            <li><a href="#problem">问题</a></li>
+            <li><a href="#documents">核心文档</a></li>
+            <li><a href="#workflow">工作流程</a></li>
+            <li><a href="#responsibilities">职责</a></li>
+            <li><a href="#metrics">指标</a></li>
+            <li><a href="#standard">标准</a></li>
+            <li><a href="#examples">示例</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<section class="hero" id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            AI-Native Project Governance Skill v1.0
+        </div>
+        <h1>
+            <span class="gradient-text">Blueprint</span> AI
+        </h1>
+        <p class="hero-subtitle">Build the Project Before Building the Code</p>
+        <p class="hero-desc">
+            Blueprint AI 是一个 AI 原生项目治理 Skill。在任何代码生成之前，为项目建立完整、统一、可验证的项目蓝图，确保项目有序、可控、可验证地推进。
+        </p>
+        <div class="hero-actions">
+            <a href="#documents" class="btn btn-primary">📖 查看核心文档</a>
+            <a href="#workflow" class="btn btn-outline">🔄 了解工作流程</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">6</div>
+                <div class="hero-stat-label">核心文档</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">6</div>
+                <div class="hero-stat-label">核心职责</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">5</div>
+                <div class="hero-stat-label">验证指标</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">3</div>
+                <div class="hero-stat-label">核心原则</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== About ==================== -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">概述</span>
+            <h2 class="section-title">什么是 Blueprint AI？</h2>
+            <p class="section-desc">
+                当前大部分 AI Coding 工具在收到需求后立即开始编写代码，这种方式容易导致需求边界不清晰、功能不断膨胀、架构频繁变更。Blueprint AI 的目标是在开发开始之前完成项目规划，并持续验证项目是否按照规划推进。
+            </p>
+        </div>
+
+        <div class="formula-box fade-in">
+            <div class="formula-line ne">项目成功 ≠ AI 编码能力</div>
+            <div class="formula-main">项目成功 =</div>
+            <div class="formula-parts">
+                <span class="formula-part">明确目标</span>
+                <span class="formula-plus">+</span>
+                <span class="formula-part">清晰边界</span>
+                <span class="formula-plus">+</span>
+                <span class="formula-part">合理规划</span>
+                <span class="formula-plus">+</span>
+                <span class="formula-part">标准流程</span>
+                <span class="formula-plus">+</span>
+                <span class="formula-part">持续验证</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Problem ==================== -->
+<section class="section" id="problem">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">项目背景</span>
+            <h2 class="section-title">为什么需要 Blueprint AI？</h2>
+            <p class="section-desc">没有蓝图就写代码，就像没有图纸就盖房子 —— 迟早会塌。</p>
+        </div>
+
+        <div class="problem-grid fade-in">
+            <div class="problem-card">
+                <div class="icon-circle">🎯</div>
+                <h3>需求边界不清晰</h3>
+                <p>AI 不知道什么是"做完了"，功能越做越多，永远没有终点。</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon-circle">📈</div>
+                <h3>功能不断膨胀</h3>
+                <p>没有明确的范围定义，"再加一个小功能"成为常态。</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon-circle">🏗️</div>
+                <h3>架构频繁变更</h3>
+                <p>没有提前规划系统结构，写到一半发现架构不成立。</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon-circle">🧩</div>
+                <h3>上下文缺失</h3>
+                <p>AI 不了解项目全貌，每次对话都在重新理解项目。</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon-circle">📋</div>
+                <h3>开发任务混乱</h3>
+                <p>没有任务拆解和优先级，开发顺序随意，依赖关系不清。</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon-circle">💥</div>
+                <h3>项目最终失控</h3>
+                <p>以上问题叠加，导致项目延期、超预算、甚至失败。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Documents ==================== -->
+<section class="section" id="documents">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">核心文档</span>
+            <h2 class="section-title">六大核心文档</h2>
+            <p class="section-desc">Blueprint AI 的核心是六个标准化文档，必须全部完成后项目才允许进入开发阶段。</p>
+        </div>
+
+        <div class="doc-grid fade-in">
+            <div class="doc-card">
+                <div class="doc-card-header">
+                    <div class="doc-card-number">1</div>
+                    <div>
+                        <div class="doc-card-title">PROJECT_VISION.md</div>
+                        <div class="doc-card-subtitle">项目愿景文档</div>
+                    </div>
+                </div>
+                <p class="doc-card-desc">定义项目存在的意义 —— 为什么做、为谁做、要成为什么。是一切规划的起点。</p>
+                <div class="doc-card-fields">
+                    <span class="doc-field-tag">项目名称</span>
+                    <span class="doc-field-tag">项目背景</span>
+                    <span class="doc-field-tag">项目目标</span>
+                    <span class="doc-field-tag">目标用户</span>
+                    <span class="doc-field-tag">核心价值</span>
+                    <span class="doc-field-tag">长期愿景</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <div class="doc-card-header">
+                    <div class="doc-card-number">2</div>
+                    <div>
+                        <div class="doc-card-title">PROJECT_SCOPE.md</div>
+                        <div class="doc-card-subtitle">项目范围文档</div>
+                    </div>
+                </div>
+                <p class="doc-card-desc">定义项目边界，明确做什么、不做什么，防止需求膨胀和范围蔓延。</p>
+                <div class="doc-card-fields">
+                    <span class="doc-field-tag">MVP 范围</span>
+                    <span class="doc-field-tag">V1.0 范围</span>
+                    <span class="doc-field-tag">后续规划</span>
+                    <span class="doc-field-tag">非目标功能</span>
+                    <span class="doc-field-tag">项目约束</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <div class="doc-card-header">
+                    <div class="doc-card-number">3</div>
+                    <div>
+                        <div class="doc-card-title">SUCCESS_CRITERIA.md</div>
+                        <div class="doc-card-subtitle">成功标准文档</div>
+                    </div>
+                </div>
+                <p class="doc-card-desc">定义项目完成条件，明确什么算"做完了"，防止无限开发。</p>
+                <div class="doc-card-fields">
+                    <span class="doc-field-tag">成功定义</span>
+                    <span class="doc-field-tag">验收标准</span>
+                    <span class="doc-field-tag">完成标准</span>
+                    <span class="doc-field-tag">核心指标</span>
+                    <span class="doc-field-tag">失败条件</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <div class="doc-card-header">
+                    <div class="doc-card-number">4</div>
+                    <div>
+                        <div class="doc-card-title">SYSTEM_BREAKDOWN.md</div>
+                        <div class="doc-card-subtitle">系统拆解文档</div>
+                    </div>
+                </div>
+                <p class="doc-card-desc">定义系统结构，帮助 AI 理解整体架构、模块职责和依赖关系。</p>
+                <div class="doc-card-fields">
+                    <span class="doc-field-tag">系统概览</span>
+                    <span class="doc-field-tag">结构图</span>
+                    <span class="doc-field-tag">核心模块</span>
+                    <span class="doc-field-tag">模块关系</span>
+                    <span class="doc-field-tag">技术选型</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <div class="doc-card-header">
+                    <div class="doc-card-number">5</div>
+                    <div>
+                        <div class="doc-card-title">TASK_TREE.md</div>
+                        <div class="doc-card-subtitle">任务树文档</div>
+                    </div>
+                </div>
+                <p class="doc-card-desc">定义开发任务，将项目拆解为 Epic → Feature → Task → SubTask，明确开发顺序。</p>
+                <div class="doc-card-fields">
+                    <span class="doc-field-tag">Epic</span>
+                    <span class="doc-field-tag">Feature</span>
+                    <span class="doc-field-tag">Task</span>
+                    <span class="doc-field-tag">SubTask</span>
+                    <span class="doc-field-tag">开发顺序</span>
+                    <span class="doc-field-tag">依赖关系</span>
+                </div>
+            </div>
+
+            <div class="doc-card">
+                <div class="doc-card-header">
+                    <div class="doc-card-number">6</div>
+                    <div>
+                        <div class="doc-card-title">BLUEPRINT_METRICS.md</div>
+                        <div class="doc-card-subtitle">效果验证文档</div>
+                    </div>
+                </div>
+                <p class="doc-card-desc">验证 Blueprint AI 是否真正有效，记录开发过程中的关键指标和事件。</p>
+                <div class="doc-card-fields">
+                    <span class="doc-field-tag">轮询次数</span>
+                    <span class="doc-field-tag">返工次数</span>
+                    <span class="doc-field-tag">需求漂移</span>
+                    <span class="doc-field-tag">上下文补充</span>
+                    <span class="doc-field-tag">开发阻塞</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Workflow ==================== -->
+<section class="section" id="workflow">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">工作流程</span>
+            <h2 class="section-title">Blueprint AI 如何工作？</h2>
+            <p class="section-desc">从需求输入到 Blueprint Ready，标准化的五步流程确保项目蓝图完整。</p>
+        </div>
+
+        <div class="workflow-container fade-in">
+            <div class="workflow-line"></div>
+
+            <div class="workflow-step">
+                <div class="workflow-dot">🔍</div>
+                <div class="workflow-info">
+                    <span class="workflow-tag required">自动触发</span>
+                    <h3 class="workflow-title">1. 需求分析</h3>
+                    <p class="workflow-desc">分析用户输入的项目需求，识别项目目标、用户群体、范围边界和技术约束。将非结构化的需求转化为结构化信息。</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="workflow-dot">📝</div>
+                <div class="workflow-info">
+                    <span class="workflow-tag required">核心步骤</span>
+                    <h3 class="workflow-title">2. 蓝图创建</h3>
+                    <p class="workflow-desc">根据 templates/ 中的标准模板，按顺序引导用户完成六大核心文档。自动生成标准 Markdown 结构，确保每个文档完整且一致。</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="workflow-dot">✅</div>
+                <div class="workflow-info">
+                    <span class="workflow-tag required">质量保证</span>
+                    <h3 class="workflow-title">3. 蓝图检查</h3>
+                    <p class="workflow-desc">检查六个核心文档是否完整，识别缺失字段和不一致内容。主动发现缺失文档、缺失模块、缺失任务和缺失验收标准。</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="workflow-dot">🔄</div>
+                <div class="workflow-info">
+                    <span class="workflow-tag optional">条件分支</span>
+                    <h3 class="workflow-title">4. 缺失项补充</h3>
+                    <p class="workflow-desc">如果检查发现缺失项，引导用户补充完善。回到步骤 2 重新创建/更新文档，直到所有核心文档完整且一致。</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <div class="workflow-dot">🚀</div>
+                <div class="workflow-info">
+                    <span class="workflow-tag ready">Blueprint Ready</span>
+                    <h3 class="workflow-title">5. 开发前验证</h3>
+                    <p class="workflow-desc">全部六个核心文档完成后，项目状态变为 <strong>Blueprint Ready</strong>，允许进入开发阶段。同时启动 BLUEPRINT_METRICS.md 持续追踪。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Responsibilities ==================== -->
+<section class="section" id="responsibilities">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">职责定义</span>
+            <h2 class="section-title">Skill 六大职责</h2>
+            <p class="section-desc">Blueprint AI 承担的六个核心职责，覆盖项目治理的完整生命周期。</p>
+        </div>
+
+        <div class="resp-grid fade-in">
+            <div class="resp-card">
+                <div class="resp-icon">🔍</div>
+                <h3 class="resp-title">1. 需求分析</h3>
+                <p class="resp-desc">分析项目需求，识别核心目标。</p>
+                <ul class="resp-list">
+                    <li>分析用户输入的项目需求</li>
+                    <li>识别项目目标、用户、范围和约束</li>
+                </ul>
+            </div>
+
+            <div class="resp-card">
+                <div class="resp-icon">📝</div>
+                <h3 class="resp-title">2. 蓝图创建</h3>
+                <p class="resp-desc">自动生成标准文档结构。</p>
+                <ul class="resp-list">
+                    <li>根据模板自动创建缺失文档</li>
+                    <li>生成标准 Markdown 结构</li>
+                    <li>按顺序引导完成六大文档</li>
+                </ul>
+            </div>
+
+            <div class="resp-card">
+                <div class="resp-icon">✅</div>
+                <h3 class="resp-title">3. 蓝图检查</h3>
+                <p class="resp-desc">验证文档完整性和一致性。</p>
+                <ul class="resp-list">
+                    <li>检查六个核心文档是否完整</li>
+                    <li>识别缺失字段和不一致内容</li>
+                </ul>
+            </div>
+
+            <div class="resp-card">
+                <div class="resp-icon">🔎</div>
+                <h3 class="resp-title">4. 缺失项识别</h3>
+                <p class="resp-desc">主动发现规划中的盲点。</p>
+                <ul class="resp-list">
+                    <li>缺失文档</li>
+                    <li>缺失模块</li>
+                    <li>缺失任务</li>
+                    <li>缺失验收标准</li>
+                </ul>
+            </div>
+
+            <div class="resp-card">
+                <div class="resp-icon">🛡️</div>
+                <h3 class="resp-title">5. 开发前验证</h3>
+                <p class="resp-desc">守门人，确保蓝图就绪。</p>
+                <ul class="resp-list">
+                    <li>文档未完成 → 禁止进入开发</li>
+                    <li>全部完成 → Blueprint Ready</li>
+                </ul>
+            </div>
+
+            <div class="resp-card">
+                <div class="resp-icon">📊</div>
+                <h3 class="resp-title">6. 指标统计</h3>
+                <p class="resp-desc">持续追踪项目健康度。</p>
+                <ul class="resp-list">
+                    <li>持续维护 BLUEPRINT_METRICS.md</li>
+                    <li>记录开发过程中的关键事件</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Metrics ==================== -->
+<section class="section" id="metrics">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">指标体系</span>
+            <h2 class="section-title">五项关键验证指标</h2>
+            <p class="section-desc">通过量化指标验证 Blueprint AI 是否真正有效，所有指标目标均为"越少越好"。</p>
+        </div>
+
+        <div class="metrics-grid fade-in">
+            <div class="metric-card">
+                <div class="metric-icon">💬</div>
+                <div class="metric-name">轮询次数</div>
+                <div class="metric-name-en">Prompt Cycles</div>
+                <p class="metric-desc">与 AI 进行有效开发对话的次数。蓝图越清晰，轮询越少。</p>
+                <span class="metric-target">↓ 越少越好</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">🔄</div>
+                <div class="metric-name">返工次数</div>
+                <div class="metric-name-en">Refactor Events</div>
+                <p class="metric-desc">已完成模块被推翻重做。如重构数据库、重构用户系统等。</p>
+                <span class="metric-target">↓ 越少越好</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">🎯</div>
+                <div class="metric-name">需求漂移</div>
+                <div class="metric-name-en">Scope Drift</div>
+                <p class="metric-desc">开发过程中新增原计划外功能。如原计划做聊天，新增了视频生成。</p>
+                <span class="metric-target">↓ 越少越好</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">❓</div>
+                <div class="metric-name">上下文补充</div>
+                <div class="metric-name-en">Context Requests</div>
+                <p class="metric-desc">AI 因缺少信息主动提问。如"数据库结构是什么？""权限模型如何设计？"</p>
+                <span class="metric-target">↓ 越少越好</span>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">🚧</div>
+                <div class="metric-name">开发阻塞</div>
+                <div class="metric-name-en">Development Blockers</div>
+                <p class="metric-desc">AI 无法继续开发。如需求不明确、模块关系不明确、技术路线不明确。</p>
+                <span class="metric-target">↓ 越少越好</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Ready ==================== -->
+<section class="section" id="ready">
+    <div class="container">
+        <div class="ready-box fade-in">
+            <h2 class="ready-title">🚀 Blueprint Ready 标准</h2>
+            <div class="ready-checklist">
+                <div class="ready-item">
+                    <div class="ready-check">✓</div>
+                    <span class="ready-item-text"><code>PROJECT_VISION.md</code> — 项目愿景已定义</span>
+                </div>
+                <div class="ready-item">
+                    <div class="ready-check">✓</div>
+                    <span class="ready-item-text"><code>PROJECT_SCOPE.md</code> — 项目范围已明确</span>
+                </div>
+                <div class="ready-item">
+                    <div class="ready-check">✓</div>
+                    <span class="ready-item-text"><code>SUCCESS_CRITERIA.md</code> — 成功标准已建立</span>
+                </div>
+                <div class="ready-item">
+                    <div class="ready-check">✓</div>
+                    <span class="ready-item-text"><code>SYSTEM_BREAKDOWN.md</code> — 系统结构已拆解</span>
+                </div>
+                <div class="ready-item">
+                    <div class="ready-check">✓</div>
+                    <span class="ready-item-text"><code>TASK_TREE.md</code> — 任务树已建立</span>
+                </div>
+                <div class="ready-item">
+                    <div class="ready-check">✓</div>
+                    <span class="ready-item-text"><code>BLUEPRINT_METRICS.md</code> — 指标体系已建立</span>
+                </div>
+            </div>
+            <p class="ready-footer">全部 ✅ → 项目状态变为 <strong>Blueprint Ready</strong>，允许进入开发阶段 🎉</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Not In Scope ==================== -->
+<section class="section" id="scope">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">边界定义</span>
+            <h2 class="section-title">Blueprint AI 做什么 & 不做什么</h2>
+            <p class="section-desc">明确 Blueprint AI 的职责边界，专注于项目治理而非代码实现。</p>
+        </div>
+
+        <div class="scope-grid fade-in">
+            <div class="scope-box not">
+                <h3 class="scope-box-title">❌ 不负责</h3>
+                <ul class="scope-list">
+                    <li>🚫 编写业务代码</li>
+                    <li>🚫 编写数据库代码</li>
+                    <li>🚫 编写接口代码</li>
+                    <li>🚫 编写测试代码</li>
+                    <li>🚫 编写部署代码</li>
+                </ul>
+            </div>
+            <div class="scope-box yes">
+                <h3 class="scope-box-title">✅ 只负责</h3>
+                <ul class="scope-list">
+                    <li>📋 项目规划</li>
+                    <li>🛡️ 项目治理</li>
+                    <li>✅ 项目验证</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Standard ==================== -->
+<section class="section" id="standard">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">核心原则</span>
+            <h2 class="section-title">Blueprint 标准规范</h2>
+            <p class="section-desc">使用 Blueprint AI 进行项目治理时必须遵循的三大核心原则。</p>
+        </div>
+
+        <div class="standard-grid fade-in">
+            <div class="standard-card">
+                <h3 class="standard-title">📐 先规划后开发</h3>
+                <p class="standard-desc">在编写任何业务代码之前，必须完成全部六个核心文档。没有蓝图，就没有代码。</p>
+            </div>
+            <div class="standard-card">
+                <h3 class="standard-title">📄 文档驱动开发</h3>
+                <p class="standard-desc">所有开发决策必须有文档依据，文档是开发的唯一真相来源。不接受口头约定。</p>
+            </div>
+            <div class="standard-card">
+                <h3 class="standard-title">🔄 持续验证</h3>
+                <p class="standard-desc">在开发过程中持续维护和更新指标文档，验证项目是否按蓝图推进。</p>
+            </div>
+        </div>
+
+        <div class="section-header fade-in" style="margin-top: 64px;">
+            <h2 class="section-title" style="font-size: 24px;">禁止事项</h2>
+        </div>
+
+        <div class="prohibited-grid fade-in">
+            <div class="prohibited-item">
+                <span class="prohibited-icon">❌</span>
+                <span class="prohibited-text">在文档未完成时开始编码</span>
+            </div>
+            <div class="prohibited-item">
+                <span class="prohibited-icon">❌</span>
+                <span class="prohibited-text">跳过蓝图检查直接开发</span>
+            </div>
+            <div class="prohibited-item">
+                <span class="prohibited-icon">❌</span>
+                <span class="prohibited-text">不记录指标就开始开发</span>
+            </div>
+            <div class="prohibited-item">
+                <span class="prohibited-icon">❌</span>
+                <span class="prohibited-text">隐瞒需求漂移</span>
+            </div>
+            <div class="prohibited-item">
+                <span class="prohibited-icon">❌</span>
+                <span class="prohibited-text">删除非目标功能声明</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Use Cases ==================== -->
+<section class="section" id="examples">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">使用示例</span>
+            <h2 class="section-title">如何使用 Blueprint AI？</h2>
+            <p class="section-desc">两个典型使用场景，展示 Blueprint AI 的实际工作方式。</p>
+        </div>
+
+        <div class="usecase-grid fade-in">
+            <div class="usecase-card">
+                <div class="usecase-header">
+                    <span class="icon">🚀</span>
+                    <span class="usecase-header-title">场景一：启动新项目蓝图</span>
+                </div>
+                <div class="usecase-body">
+<pre><span class="user-line">用户: 我想做一个 AI 聊天应用</span>
+
+<span class="ai-line">Blueprint AI:</span>
+<span class="arrow">  → 检测到新项目需求</span>
+<span class="arrow">  → 开始需求分析</span>
+<span class="arrow">  → 引导创建 PROJECT_VISION.md</span>
+<span class="arrow">  → 依次完成六大核心文档</span>
+<span class="arrow">  → 验证完整性</span>
+<span class="arrow">  → 输出 Blueprint Ready 状态 ✅</span></pre>
+                </div>
+            </div>
+
+            <div class="usecase-card">
+                <div class="usecase-header">
+                    <span class="icon">🔍</span>
+                    <span class="usecase-header-title">场景二：检查现有蓝图</span>
+                </div>
+                <div class="usecase-body">
+<pre><span class="user-line">用户: 帮我检查一下项目蓝图</span>
+
+<span class="ai-line">Blueprint AI:</span>
+<span class="arrow">  → 扫描六大核心文档</span>
+<span class="arrow">  → 发现缺失: SUCCESS_CRITERIA.md</span>
+<span class="arrow">  → 发现缺失: BLUEPRINT_METRICS.md</span>
+<span class="arrow">  → 报告: 蓝图完成度 4/6</span>
+<span class="arrow">  → 引导补充缺失内容</span></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== File Structure ==================== -->
+<section class="section" id="structure">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">文件结构</span>
+            <h2 class="section-title">Skill 目录结构</h2>
+            <p class="section-desc">Blueprint AI 的完整文件组织结构。</p>
+        </div>
+
+        <div class="file-tree fade-in">
+<span class="folder">BluePrint-AI/</span>
+├── <span class="file">SKILL.md</span>                          <span class="comment">← Skill 主文档</span>
+├── <span class="folder">templates/</span>                        <span class="comment">← 六大核心文档模板</span>
+│   ├── <span class="file">PROJECT_VISION.md</span>             <span class="comment">← 项目愿景模板</span>
+│   ├── <span class="file">PROJECT_SCOPE.md</span>              <span class="comment">← 项目范围模板</span>
+│   ├── <span class="file">SUCCESS_CRITERIA.md</span>           <span class="comment">← 成功标准模板</span>
+│   ├── <span class="file">SYSTEM_BREAKDOWN.md</span>           <span class="comment">← 系统拆解模板</span>
+│   ├── <span class="file">TASK_TREE.md</span>                  <span class="comment">← 任务树模板</span>
+│   └── <span class="file">BLUEPRINT_METRICS.md</span>          <span class="comment">← 指标验证模板</span>
+├── <span class="folder">examples/</span>                         <span class="comment">← 示例项目</span>
+│   └── <span class="folder">example-project/</span>              <span class="comment">← TaskFlow AI 示例</span>
+│       ├── <span class="file">PROJECT_VISION.md</span>
+│       ├── <span class="file">PROJECT_SCOPE.md</span>
+│       ├── <span class="file">SUCCESS_CRITERIA.md</span>
+│       ├── <span class="file">SYSTEM_BREAKDOWN.md</span>
+│       ├── <span class="file">TASK_TREE.md</span>
+│       └── <span class="file">BLUEPRINT_METRICS.md</span>
+└── <span class="folder">docs/</span>                             <span class="comment">← 文档</span>
+    ├── <span class="file">blueprint-standard.md</span>         <span class="comment">← 标准规范</span>
+    └── <span class="file">index.html</span>                    <span class="comment">← 说明文档（本文件）</span>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== When to Use ==================== -->
+<section class="section">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">触发场景</span>
+            <h2 class="section-title">何时使用 Blueprint AI？</h2>
+            <p class="section-desc">在以下场景中激活 Blueprint AI Skill。</p>
+        </div>
+
+        <div class="resp-grid fade-in">
+            <div class="resp-card">
+                <div class="resp-icon">🆕</div>
+                <h3 class="resp-title">新项目启动</h3>
+                <p class="resp-desc">用户提出一个新的项目需求时，自动激活 Blueprint AI 进行项目规划。</p>
+            </div>
+            <div class="resp-card">
+                <div class="resp-icon">🌫️</div>
+                <h3 class="resp-title">需求不清晰</h3>
+                <p class="resp-desc">用户描述模糊、需要结构化梳理时，通过蓝图文档理清思路。</p>
+            </div>
+            <div class="resp-card">
+                <div class="resp-icon">📋</div>
+                <h3 class="resp-title">规划阶段</h3>
+                <p class="resp-desc">需要为项目建立完整蓝图时，按标准模板系统化规划。</p>
+            </div>
+            <div class="resp-card">
+                <div class="resp-icon">🚦</div>
+                <h3 class="resp-title">开发前验证</h3>
+                <p class="resp-desc">检查项目是否具备进入开发阶段的条件，确保蓝图就绪。</p>
+            </div>
+            <div class="resp-card">
+                <div class="resp-icon">🔎</div>
+                <h3 class="resp-title">项目审计</h3>
+                <p class="resp-desc">检查现有项目蓝图的完整性，发现缺失项并引导补充。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-brand">📐 Blueprint AI</div>
+        <p class="footer-slogan">Build the Project Before Building the Code — 让每个项目在写第一行代码之前，就注定成功。</p>
+        <div class="footer-links">
+            <a href="#about">概述</a>
+            <a href="#documents">核心文档</a>
+            <a href="#workflow">工作流程</a>
+            <a href="#responsibilities">职责</a>
+            <a href="#metrics">指标</a>
+            <a href="#standard">标准</a>
+            <a href="#examples">示例</a>
+            <a href="#structure">文件结构</a>
+        </div>
+        <hr class="footer-divider">
+        <p class="footer-copy">Blueprint AI v1.0 — AI-Native Project Governance Skill</p>
+    </div>
+</footer>
+
+<!-- ==================== JavaScript ==================== -->
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Mobile menu toggle
+    function toggleMenu() {
+        document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.navbar-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.remove('open');
+        });
+    });
+
+    // Scroll animation (Intersection Observer)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Active nav link highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
