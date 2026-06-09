@@ -1,15 +1,6 @@
 # 📐 Blueprint AI
 
-Build the Project Before Building the Code.
-
-## 什么是 Blueprint AI
-
-Blueprint AI 是一个 AI 项目治理框架。
-
-它要求在开发开始前先完成项目蓝图，而不是直接让 AI 写代码。
 > **Build the Project Before Building the Code**
->
-> 先构建项目，再构建代码。
 
 简单来说，Blueprint AI 是一个 **AI 原生项目治理（AI-Native Project Governance）Skill**，在任何代码生成之前，为项目建立完整、统一、可验证的项目蓝图。
 
